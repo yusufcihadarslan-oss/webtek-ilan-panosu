@@ -1,67 +1,113 @@
-// Filtreleme elemanları
-const filtreFormu = document.getElementById('filtre-formu');
-const aramaInput = document.getElementById('arama');
-const turSelect = document.getElementById('tur');
-const ilanlarBolumu = document.getElementById('ilanlar');
+import { ilanlariGetir } from "./veri.js";
 
-// İlan ekleme formu elemanları
-const ilanEkleFormu = document.getElementById('ilan-ekle-formu');
+const ADRES = "ilanlar.json";
+const ANAHTAR = "basvuracaklarim";
+const $ = (secici) => document.querySelector(secici);
 
-// İlanları filtreleme fonksiyonu
-function ilanlariFiltrele() {
-  const aranan = aramaInput.value.trim().toLowerCase();
-  const secilenTur = turSelect.value;
-  const kartlar = ilanlarBolumu.querySelectorAll('article');
+const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
-  kartlar.forEach((kart) => {
-    const metin = kart.textContent.toLowerCase();
-    const aramaUyuyor = aranan === '' || metin.includes(aranan);
+let ilanlar = [];
+let basvuracaklarim = listeyiOku();
 
-    let turUyuyor = true;
-    if (secilenTur === 'staj') {
-      turUyuyor = metin.includes('staj');
-    } else if (secilenTur === 'yari-zamanli') {
-      turUyuyor = metin.includes('yarı zamanlı');
-    } else if (secilenTur === 'tam-zamanli') {
-      turUyuyor = metin.includes('tam zamanlı');
-    }
-
-    kart.style.display = aramaUyuyor && turUyuyor ? '' : 'none';
-  });
+function listeyiOku() {
+  try {
+    const kayit = localStorage.getItem(ANAHTAR);
+    return kayit ? JSON.parse(kayit) : [];
+  } catch {
+    return [];
+  }
 }
 
-// Form gönderildiğinde veya kullanıcı yazarken / tür değiştirirken filtrele
-filtreFormu.addEventListener('submit', (olay) => {
-  olay.preventDefault();
-  ilanlariFiltrele();
+function listeyiYaz() {
+  localStorage.setItem(ANAHTAR, JSON.stringify(basvuracaklarim));
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
+
+// Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
+function durum(tur, mesaj) {
+  $("#durum").dataset.durum = tur;
+  $("#durum").textContent = mesaj;
+}
+
+// Bir ilan nesnesinden bir kart (<li>) üretir.
+function kart(ilan) {
+  const li = document.createElement("li");
+  li.className = "kart";
+  li.dataset.id = ilan.id;
+
+  const baslik = document.createElement("h3");
+  baslik.textContent = ilan.pozisyon;
+
+  const firma = document.createElement("p");
+  firma.textContent = `${ilan.firma} · ${ilan.sehir}`;
+
+  const bilgi = document.createElement("p");
+  bilgi.textContent = `${ALAN_ADI[ilan.alan] ?? ilan.alan} · ` +
+    `${ilan.tur === "staj" ? "Staj" : "İş"} · son başvuru ${ilan.sonBasvuru}`;
+
+  const aciklama = document.createElement("p");
+  aciklama.textContent = ilan.aciklama;
+
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.dataset.id = ilan.id;
+  dugme.textContent = basvuracaklarim.includes(ilan.id) ? "Listemden çıkar" : "Listeme ekle";
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
+  return li;
+}
+
+// Verilen listeyi #ilanlar içine çizer ve durumu günceller.
+function ciz(liste) {
+  $("#ilanlar").replaceChildren(...liste.map(kart));
+  if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
+  else durum("veri", `${liste.length} ilan`);
+}
+
+function suzVeCiz() {
+  const seciliAlan = $("#alan").value;
+  const aranan = $("#arama").value.trim().toLowerCase();
+
+  const suzulmus = ilanlar.filter((ilan) => {
+    const alanUygun = seciliAlan === "" || ilan.alan === seciliAlan;
+    const aramaUygun =
+      aranan === "" ||
+      ilan.pozisyon.toLowerCase().includes(aranan) ||
+      ilan.firma.toLowerCase().includes(aranan);
+    return alanUygun && aramaUygun;
+  });
+
+  ciz(suzulmus);
+}
+
+$("#alan").addEventListener("change", suzVeCiz);
+$("#arama").addEventListener("input", suzVeCiz);
+
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+
+  const id = Number(dugme.dataset.id);
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter((x) => x !== id);
+  } else {
+    basvuracaklarim.push(id);
+  }
+
+  listeyiYaz();
+  suzVeCiz();
 });
 
-aramaInput.addEventListener('input', ilanlariFiltrele);
-turSelect.addEventListener('change', ilanlariFiltrele);
+async function baslat() {
+  listeyiYaz();
+  durum("yukleniyor", "İlanlar yükleniyor…");
+  try {
+    ilanlar = await ilanlariGetir(ADRES);
+    suzVeCiz();
+  } catch (hata) {
+    durum("hata", "İlanlar yüklenemedi: " + hata.message);
+  }
+}
 
-// Yeni ilan ekleme
-ilanEkleFormu.addEventListener('submit', (olay) => {
-  olay.preventDefault();
-
-  const baslik = document.getElementById('baslik').value.trim();
-  const sirket = document.getElementById('sirket').value.trim();
-  const aciklama = document.getElementById('aciklama').value.trim();
-
-  if (!baslik || !sirket || !aciklama) return;
-
-  const yeniKart = document.createElement('article');
-  yeniKart.innerHTML = `
-    <h3></h3>
-    <p><strong>Şirket:</strong> <span class="sirket-adi"></span> | <strong>Konum:</strong> Belirtilmedi</p>
-    <p class="ilan-aciklama"></p>
-    <p><small>Az önce eklendi</small></p>
-  `;
-
-  yeniKart.querySelector('h3').textContent = baslik;
-  yeniKart.querySelector('.sirket-adi').textContent = sirket;
-  yeniKart.querySelector('.ilan-aciklama').textContent = aciklama;
-
-  ilanlarBolumu.appendChild(yeniKart);
-  ilanEkleFormu.reset();
-  ilanlariFiltrele();
-});
+baslat();
