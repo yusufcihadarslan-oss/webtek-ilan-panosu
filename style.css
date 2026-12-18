@@ -1,0 +1,247 @@
+/* Temel Değişkenler - Öğrenci No: b241200045 -> --ton: 45 */
+:root {
+  --ton: 45;
+  --ana-renk: hsl(var(--ton), 85%, 42%);
+  --ana-renk-koyu: hsl(var(--ton), 85%, 30%);
+  --arka-plan: hsl(var(--ton), 25%, 97%);
+  --kart-bg: #ffffff;
+  --metin: #1f2421;
+  --metin-soluk: #5a625e;
+  --kenarlik: hsl(var(--ton), 20%, 86%);
+  --golge: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --yaricap: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--arka-plan);
+  color: var(--metin);
+  line-height: 1.6;
+}
+
+/* Header & Navigasyon */
+header {
+  background: linear-gradient(135deg, var(--ana-renk-koyu), var(--ana-renk));
+  color: #ffffff;
+  padding: 2.5rem 1.5rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--golge);
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+header p {
+  opacity: 0.92;
+  max-width: 600px;
+  margin: 0 auto 1.2rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.18);
+  transition: background-color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+/* Ana Yerleşim (Grid) */
+main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+#filtreler {
+  grid-column: 1 / -1;
+  background: var(--kart-bg);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--yaricap);
+  border: 1px solid var(--kenarlik);
+  box-shadow: var(--golge);
+}
+
+#filtreler h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.9rem;
+  color: var(--ana-renk-koyu);
+}
+
+#filtre-formu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+#filtre-formu label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input[type="search"],
+input[type="text"],
+select,
+textarea {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--kenarlik);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #fff;
+  color: var(--metin);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--ana-renk);
+  border-color: var(--ana-renk);
+}
+
+#filtre-formu input[type="search"] {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Butonlar */
+button {
+  background-color: var(--ana-renk);
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background-color: var(--ana-renk-koyu);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* İlan Kartları */
+#ilanlar h2 {
+  margin-bottom: 1rem;
+  color: var(--ana-renk-koyu);
+}
+
+#ilanlar article {
+  background: var(--kart-bg);
+  border: 1px solid var(--kenarlik);
+  border-left: 5px solid var(--ana-renk);
+  border-radius: var(--yaricap);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--golge);
+  transition: transform 0.15s ease;
+}
+
+#ilanlar article:hover {
+  transform: translateY(-2px);
+}
+
+#ilanlar article h3 {
+  color: var(--metin);
+  margin-bottom: 0.4rem;
+}
+
+#ilanlar article p {
+  margin-bottom: 0.45rem;
+  color: var(--metin-soluk);
+}
+
+#ilanlar article p strong {
+  color: var(--metin);
+}
+
+#ilanlar article small {
+  color: var(--ana-renk-koyu);
+  font-weight: 600;
+}
+
+/* Yan Panel (İlan Ekle Formu) */
+aside {
+  background: var(--kart-bg);
+  border: 1px solid var(--kenarlik);
+  border-radius: var(--yaricap);
+  padding: 1.4rem;
+  box-shadow: var(--golge);
+}
+
+aside h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--ana-renk-koyu);
+}
+
+#ilan-ekle-formu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+#ilan-ekle-formu label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+#ilan-ekle-formu button {
+  margin-top: 0.5rem;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  background-color: #ffffff;
+  border-top: 1px solid var(--kenarlik);
+  color: var(--metin-soluk);
+  font-size: 0.9rem;
+}
+
+/* Mobil Uyumluluk */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  #filtre-formu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
