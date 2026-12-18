@@ -4,80 +4,97 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Staj ve İş İlanı Panosu</title>
-    <link rel="stylesheet" href="style.css">
-
+  <link rel="stylesheet" href="stil.css">
+  <script src="form.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
-  <script src="app.js"></script>
-
 <body>
   <header>
     <h1>Staj ve İş İlanı Panosu</h1>
-    <p>Bilişim ve mühendislik öğrencileri için güncel staj ve yarı zamanlı iş fırsatları.</p>
     <nav aria-label="Ana menü">
       <ul>
-        <li><a href="#ilanlar">İlanlar</a></li>
-        <li><a href="#basvuru">İlan Ekle</a></li>
-        <li><a href="#hakkinda">Hakkında</a></li>
+        <li><a href="#ilanlar-bolumu">İlanlar</a></li>
+        <li><a href="#basvuru-bolumu">Başvuru</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section id="filtreler" aria-label="İlan filtreleme">
-      <h2>Filtrele ve Ara</h2>
-      <form id="filtre-formu">
-        <label for="arama">Anahtar kelime:</label>
-        <input type="search" id="arama" name="arama" placeholder="Örn: React, C#, Staj">
+    <section id="ilanlar-bolumu">
+      <div class="baslik-satiri">
+        <h2>İlanlar</h2>
+        <span id="liste-sayisi">Başvuracaklarım: 0</span>
+      </div>
 
-        <label for="tur">Çalışma türü:</label>
-        <select id="tur" name="tur">
-          <option value="tumu">Tümü</option>
-          <option value="staj">Staj</option>
-          <option value="yari-zamanli">Yarı Zamanlı</option>
-          <option value="tam-zamanli">Tam Zamanlı</option>
-        </select>
+      <div class="suzgec-kutusu">
+        <div class="suzgec-alani">
+          <label for="alan">Alana göre süz</label>
+          <select id="alan">
+            <option value="">Tüm alanlar</option>
+            <option value="on-yuz">Ön yüz</option>
+            <option value="arka-uc">Arka uç</option>
+            <option value="veri">Veri</option>
+            <option value="sistem">Sistem</option>
+          </select>
+        </div>
 
-        <button type="submit">Uygula</button>
-      </form>
+        <div class="suzgec-alani">
+          <label for="arama">Pozisyon veya firma ara</label>
+          <input type="search" id="arama" placeholder="Örn: staj, veri, Martı...">
+        </div>
+      </div>
+
+      <p id="durum" role="status"></p>
+      <ul id="ilanlar"></ul>
     </section>
 
-    <section id="ilanlar">
-      <h2>Güncel İlanlar</h2>
+    <section id="basvuru-bolumu">
+      <h2>Başvuru</h2>
+      <form id="basvuru">
+        <div class="form-grup">
+          <label for="ad-soyad">Ad soyad</label>
+          <input type="text" id="ad-soyad" name="ad-soyad" required>
+        </div>
 
-      <article>
-        <h3>Frontend Stajyeri</h3>
-        <p><strong>Şirket:</strong> Örnek Teknoloji A.Ş. | <strong>Konum:</strong> Sakarya / Uzaktan</p>
-        <p>HTML, CSS ve modern JavaScript konularında kendini geliştirmek isteyen öğrenciler için staj fırsatı.</p>
-        <p><small>Son başvuru: 15 Ocak 2027</small></p>
-      </article>
+        <div class="form-grup">
+          <label for="eposta">E-posta</label>
+          <input type="email" id="eposta" name="eposta" required>
+        </div>
 
-      <article>
-        <h3>Yazılım Destek Uzmanı (Yarı Zamanlı)</h3>
-        <p><strong>Şirket:</strong> Marmara Bilişim | <strong>Konum:</strong> Kocaeli / Hibrit</p>
-        <p>C# ve SQL temel bilgisine sahip, haftada 2-3 gün çalışabilecek ekip arkadaşı aranıyor.</p>
-        <p><small>Son başvuru: 20 Ocak 2027</small></p>
-      </article>
-    </section>
+        <div class="form-grup">
+          <label for="telefon">Cep telefonu</label>
+          <input type="tel" id="telefon" name="telefon" pattern="05[0-9]{9}" title="05 ile başlayan 11 rakam giriniz (örnek: 05321234567)" placeholder="05321234567" required>
+        </div>
 
-    <aside id="basvuru">
-      <h2>Yeni İlan Öner</h2>
-      <form id="ilan-ekle-formu">
-        <label for="baslik">Pozisyon Başlığı:</label>
-        <input type="text" id="baslik" name="baslik" required>
+        <div class="form-grup">
+          <label for="baglanti">GitHub ya da CV bağlantınız</label>
+          <input type="url" id="baglanti" name="baglanti" placeholder="https://github.com/..." required>
+        </div>
 
-        <label for="sirket">Şirket Adı:</label>
-        <input type="text" id="sirket" name="sirket" required>
+        <div class="form-grup">
+          <label for="ilgi-alani">İlgilendiğiniz alan</label>
+          <select id="ilgi-alani" name="ilgi-alani" required>
+            <option value="">Seçiniz</option>
+            <option value="on-yuz">Ön yüz</option>
+            <option value="arka-uc">Arka uç</option>
+            <option value="veri">Veri</option>
+            <option value="sistem">Sistem</option>
+          </select>
+        </div>
 
-        <label for="aciklama">Kısa Açıklama:</label>
-        <textarea id="aciklama" name="aciklama" rows="3" required></textarea>
+        <div class="onay-kutusu">
+          <input type="checkbox" id="onay" name="onay" required>
+          <label for="onay">Bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
+        </div>
 
-        <button type="submit">İlanı Gönder</button>
+        <button type="submit">Başvuruyu Gönder</button>
+        <p id="basvuru-ileti" role="status"></p>
       </form>
-    </aside>
+    </section>
   </main>
 
-  <footer id="hakkinda">
-    <p>&copy; 2026 Staj ve İş İlanı Panosu — Yusuf Cihad Arslan (b241200045)</p>
+  <footer>
+    <p>&copy; 2026 Yusuf Cihad Arslan</p>
   </footer>
 </body>
 </html>
