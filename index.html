@@ -6,6 +6,74 @@
   <title>Staj ve İş İlanı Panosu</title>
 </head>
 <body>
-  <h1>Staj ve İş İlanı Panosu</h1>
+  <header>
+    <h1>Staj ve İş İlanı Panosu</h1>
+    <p>Bilişim ve mühendislik öğrencileri için güncel staj ve yarı zamanlı iş fırsatları.</p>
+    <nav aria-label="Ana menü">
+      <ul>
+        <li><a href="#ilanlar">İlanlar</a></li>
+        <li><a href="#basvuru">İlan Ekle</a></li>
+        <li><a href="#hakkinda">Hakkında</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="filtreler" aria-label="İlan filtreleme">
+      <h2>Filtrele ve Ara</h2>
+      <form id="filtre-formu">
+        <label for="arama">Anahtar kelime:</label>
+        <input type="search" id="arama" name="arama" placeholder="Örn: React, C#, Staj">
+
+        <label for="tur">Çalışma türü:</label>
+        <select id="tur" name="tur">
+          <option value="tumu">Tümü</option>
+          <option value="staj">Staj</option>
+          <option value="yari-zamanli">Yarı Zamanlı</option>
+          <option value="tam-zamanli">Tam Zamanlı</option>
+        </select>
+
+        <button type="submit">Uygula</button>
+      </form>
+    </section>
+
+    <section id="ilanlar">
+      <h2>Güncel İlanlar</h2>
+
+      <article>
+        <h3>Frontend Stajyeri</h3>
+        <p><strong>Şirket:</strong> Örnek Teknoloji A.Ş. | <strong>Konum:</strong> Sakarya / Uzaktan</p>
+        <p>HTML, CSS ve modern JavaScript konularında kendini geliştirmek isteyen öğrenciler için staj fırsatı.</p>
+        <p><small>Son başvuru: 15 Ocak 2027</small></p>
+      </article>
+
+      <article>
+        <h3>Yazılım Destek Uzmanı (Yarı Zamanlı)</h3>
+        <p><strong>Şirket:</strong> Marmara Bilişim | <strong>Konum:</strong> Kocaeli / Hibrit</p>
+        <p>C# ve SQL temel bilgisine sahip, haftada 2-3 gün çalışabilecek ekip arkadaşı aranıyor.</p>
+        <p><small>Son başvuru: 20 Ocak 2027</small></p>
+      </article>
+    </section>
+
+    <aside id="basvuru">
+      <h2>Yeni İlan Öner</h2>
+      <form id="ilan-ekle-formu">
+        <label for="baslik">Pozisyon Başlığı:</label>
+        <input type="text" id="baslik" name="baslik" required>
+
+        <label for="sirket">Şirket Adı:</label>
+        <input type="text" id="sirket" name="sirket" required>
+
+        <label for="aciklama">Kısa Açıklama:</label>
+        <textarea id="aciklama" name="aciklama" rows="3" required></textarea>
+
+        <button type="submit">İlanı Gönder</button>
+      </form>
+    </aside>
+  </main>
+
+  <footer id="hakkinda">
+    <p>&copy; 2026 Staj ve İş İlanı Panosu — Yusuf Cihad Arslan (b241200045)</p>
+  </footer>
 </body>
 </html>
